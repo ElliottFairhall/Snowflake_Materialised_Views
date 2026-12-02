@@ -1,6 +1,6 @@
 # Snowflake Materialised Views - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -21,16 +21,9 @@ claim about that beyond the statement above.
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    setup["00 setup - SQL, SYSADMIN"] -->|creates| base[("MVIEWS_MVIEWS_ANALYTICS.MARTS - FCT_ORDERS, DIM_CUSTOMERS, FCT_SALES")]
-    base -->|aggregated into| mv1["01 mv_daily_revenue - MATERIALIZED VIEW"]
-    base -->|clustered into| mv2["02 mv_customer_segments - CLUSTER BY"]
-    base -->|summarised into| mv3["03 mv_shared_summary - SECURE MATERIALIZED VIEW"]
-    mv1 -->|inspected by| mon["04 and 05 monitoring - INFORMATION_SCHEMA queries"]
-    mv2 -->|inspected by| mon
-    mv3 -->|inspected by| mon
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 Three base tables feed three views, each over exactly one table. Snowflake maintains the views with serverless compute
 (stated in the README and tutorial), so no warehouse appears in the scripts for maintenance.

@@ -1,0 +1,69 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Architecture at a glance">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="setup" value="00 setup - SQL, SYSADMIN" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="267" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="base" value="MVIEWS_MVIEWS_ANALYTICS.MARTS - FCT_ORDERS, DIM_CUSTOMERS, FCT_SALES" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="226.25" y="240" width="241.5" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="mv1" value="01 mv_daily_revenue - MATERIALIZED VIEW" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mv2" value="02 mv_customer_segments - CLUSTER BY" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="260" y="460" width="174" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mv3" value="03 mv_shared_summary - SECURE MATERIALIZED VIEW" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="494" y="460" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" value="04 and 05 monitoring - INFORMATION_SCHEMA queries" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;focus=1;fontFamily=Inter;fillColor=#f4717e;strokeColor=#f4717e;fontColor=#0f1729;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="267" y="660" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="setup" target="base">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-2" value="aggregated into" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.25;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="base" target="mv1">
+          <mxGeometry relative="1" as="geometry" x="0.693">
+            <Array as="points">
+              <mxPoint x="286.625" y="366" />
+              <mxPoint x="120" y="366" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="clustered into" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="base" target="mv2">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-4" value="summarised into" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.75;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="base" target="mv3">
+          <mxGeometry relative="1" as="geometry" x="0.772">
+            <Array as="points">
+              <mxPoint x="407.375" y="390" />
+              <mxPoint x="574" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="inspected by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.25;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="mv1" target="mon">
+          <mxGeometry relative="1" as="geometry" x="-0.859">
+            <Array as="points">
+              <mxPoint x="120" y="566" />
+              <mxPoint x="307" y="566" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="inspected by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="mv2" target="mon">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-7" value="inspected by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.75;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="mv3" target="mon">
+          <mxGeometry relative="1" as="geometry" x="-0.786">
+            <Array as="points">
+              <mxPoint x="574" y="590" />
+              <mxPoint x="387" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
